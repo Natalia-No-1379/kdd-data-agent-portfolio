@@ -1,0 +1,15 @@
+.git
+.env
+.env.*
+data/
+artifacts/
+logs/
+output/
+input/
+*.tar
+*.tar.gz
+*.zip
+__pycache__/
+.venv/
+venv/
+.DS_Store

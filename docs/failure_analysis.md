@@ -1,0 +1,13 @@
+# Failure Analysis
+
+| Failure Mode | Symptom | Root Cause | Mitigation | Future Improvement |
+| --- | --- | --- | --- | --- |
+| dtype mismatch | Correct-looking values fail column signature matching. | IDs, dates, decimals, or nulls are emitted with incompatible formatting. | Normalize nulls and numeric-looking values in evaluator; preserve ID-like columns as strings. | Add schema-aware dtype guard before writing CSV. |
+| semantic drift | Agent answers a related but different entity. | Question target is confused with parent/group entity. | Semantic repair prompt asks for target entity count vs parent/group child count. | Train a target-entity parser and add verifier checks. |
+| SQL filter error | Aggregates or lists are off by one filter. | Ambiguous natural-language predicates become incomplete `WHERE` clauses. | Encourage SQL/Python diagnostics and schema inspection. | Add SQL self-check with counterfactual filters. |
+| missing prediction | Task directory has no `prediction.csv`. | Agent failed to call terminal answer, timed out, or hit transient API errors. | Retry missing answers and publish only existing predictions. | Add fallback minimal answer generation and stronger timeout budget routing. |
+| over-redundant columns | Answer includes extra ID/name/context columns and loses score. | Human-readable answer style conflicts with column signature metric. | Candidate selector prefers fewer columns for list questions when no multi-field request exists. | Add metric-aware output verifier before final write. |
+| long context omission | Agent misses a relevant file or late document detail. | Context has many files or large tables/documents. | List context tree and expose previews plus Python execution. | Add retrieval memory and file-priority routing. |
+| tool call JSON parsing failure | ReAct loop records `__error__` steps. | Model returns prose, fenced code, or malformed JSON around tool calls. | Parser recovers fenced JSON, scans for valid objects, and supports Python string fallback. | Move to structured tool APIs where available. |
+| timeout / runtime budget | Task exits before answer or skips repair. | Long-running Python/SQL or model latency exceeds per-task budget. | Child-process execution, board-specific soft timeouts, and global remaining-time guards. | Learn task difficulty and allocate budget dynamically. |
+| public-to-hidden distribution shift | Public score does not transfer to hidden boards. | Hidden tasks differ in scale, data patterns, ambiguity, and runtime pressure. | Docker smoke tests and hidden-board-specific runtime budgets. | Generate synthetic stress tasks and maintain a distribution-shift dashboard. |

@@ -1,0 +1,50 @@
+# Secrets and local credentials
+.env
+.env.*
+!.env.example
+!configs/.env.example
+configs/*.local.yaml
+configs/*xfyun*.yaml
+configs/*official*.yaml
+configs/*flash*.yaml
+configs/*max*.yaml
+
+# Submission archives, Docker exports, compressed packages
+*.tar
+*.tar.gz
+*.zip
+
+# Python caches and environments
+__pycache__/
+**/__pycache__/
+*.py[oc]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+
+# Local data and official benchmark material
+input/
+output/
+data/private/
+data/hidden/
+data/public/
+artifacts/runs/
+artifacts/submission/
+artifacts/final_safety/
+logs/
+*.log
+*.csv
+*gold.csv*
+*prediction.csv*
+*.sqlite
+*.db
+
+# OS / notebook noise
+.DS_Store
+.cache/
+.ipynb_checkpoints/
